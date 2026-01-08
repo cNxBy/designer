@@ -1,0 +1,14 @@
+# XAMPP
+/phpmyadmin/
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Env
+.env
+
+# OS
+Thumbs.db
+.DS_Store

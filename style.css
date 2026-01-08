@@ -1,0 +1,518 @@
+/* === GENEL STİLLER (Tüm sayfalarda ortak) === */
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #f4f4f4;
+}
+
+.container {
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Farklı sayfa genişlikleri için container sınıfları */
+.container-sm { max-width: 500px; } 
+.container-md { max-width: 900px; } 
+.container-lg { max-width: 1200px; } 
+
+.message {
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.message.success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.message.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    /* Düzeltildi: Kırmızı hata temasına uygun kenarlık rengi */
+    border: 1px solid #f5c6c6; 
+}
+
+/* Genel Form Elemanları */
+textarea {
+    width: 100%;
+    margin-top: 5px;
+    padding: 5px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+}
+
+input[type="text"], input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* Genel Butonlar */
+button {
+    padding: 10px 15px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+/* Farklı Buton Renkleri */
+.btn-primary-success { background-color: #28a745; }
+.btn-primary-success:hover { background-color: #1e7e34; }
+.btn-delete-week { background-color: #dc3545; padding: 8px 15px; font-size: 0.9em; }
+.btn-delete-week:hover { background-color: #c82333; }
+.btn-update-inline { background-color: #ffc107; color: #333; padding: 3px 8px; border-radius: 3px; font-size: 0.8em; flex-shrink: 0; }
+.btn-update-inline:hover { background-color: #e0a800; }
+.btn-delete-inline { background: none; border: none; color: #dc3545; padding: 0; margin-left: 5px; font-size: 1.2em; }
+.btn-delete-inline:hover { color: #8d1c24; }
+.btn-add-note { background-color: #007bff; padding: 5px 10px; font-size: 0.9em; }
+.btn-success-lg { background-color: #28a745; flex-grow: 3 !important; }
+.btn-warning-sm { background-color: #ffc107; color: #333; flex-grow: 1 !important; }
+
+/* === HEADER / NAVİGASYON (Ortak) === */
+
+/* Menü Butonu */
+.menu-toggle {
+    display: block; 
+    font-size: 1.2em;
+    padding: 10px 15px;
+    background-color: #ffffff;
+    color: rgb(4, 4, 4);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    
+    /* Düzeltildi: Position relative yerine fixed kullanılarak kayması engellendi. */
+    position: fixed; 
+    top: 20px; /* Sabit üst boşluk */
+    right: 20px; /* Sabit sağ boşluk */
+    margin: 0; /* Negatif margin kaldırıldı */
+    z-index: 200; 
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Menü Kutusunun Konumu ve Görünümü (Gizli/Açık) */
+.mobile-menu-box {
+    display: none; /* Başlangıçta gizli */
+    position: fixed; /* Menüyü sabitle */
+    right: 20px;
+    top: 80px; /* Menü butonunun altına hizala */
+    z-index: 150;
+    flex-direction: column;
+    width: 250px; 
+    background-color: #fff;
+    padding: 15px;
+    border: 1px solid #ddd;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    transition: opacity 0.3s ease;
+}
+
+/* JavaScript ile açıldığında göster */
+.mobile-menu-box.is-open {
+    display: flex;
+}
+
+/* Menü İçindeki Öğelerin Düzenlenmesi */
+.menu-header-info {
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 10px;
+    font-size: 0.9em;
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column; 
+    gap: 8px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.nav-link {
+    padding: 8px;
+    background-color: #7d6c75;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    text-align: center;
+}
+.nav-link:hover {
+    background-color: #5a6268;
+}
+.nav-link.active {
+    background-color: #007bff;
+    font-weight: bold;
+}
+.nav-link-success {
+    background-color: #28a745;
+}
+
+/* Çıkış ve Silme Butonları */
+.account-actions-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.menu-action-link {
+    text-align: center;
+    padding: 8px 0;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.delete-account-btn {
+    background: none; 
+    border: 1px solid red; 
+    color: red; 
+    cursor: pointer;
+    padding: 8px 0;
+    font-weight: bold;
+    width: 100%;
+}
+.delete-account-btn:hover {
+    background-color: #ffeaea;
+}
+
+.logout-link.menu-action-link {
+    background-color: #dc3545;
+    color: white;
+}
+.logout-link.menu-action-link:hover {
+    background-color: #c82333;
+}
+
+/* Mobil cihazlar için özel düzenleme */
+@media (max-width: 768px) {
+    .mobile-menu-box.is-open {
+        /* FIXED olduğu için left ve transform kullanmak daha iyi */
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        right: auto;
+    }
+    /* Menü butonu mobil görünümde de sabit kalır */
+}
+
+
+/* === 1.php (Giriş/Kayıt) STİLLERİ === */
+.auth-wrapper {
+    max-width: 400px;
+    margin: 20px auto;
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+
+/* === 2.php (Haftalık Plan) STİLLERİ === */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.day-box {
+    border: 1px solid #ccc;
+    padding: 15px;
+    border-radius: 5px;
+    background-color: #e9e9e9;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+}
+
+.day-box h3 {
+    margin-top: 0;
+    color: #333;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 5px;
+}
+
+.empty-day-message {
+    color: #999; 
+    font-size: 0.8em;
+}
+
+.note {
+    background-color: #fff;
+    padding: 8px;
+    margin-bottom: 8px;
+    border-radius: 3px;
+    border-left: 5px solid;
+    display: flex;
+    align-items: flex-start; 
+    justify-content: space-between;
+    font-size: 0.9em;
+    flex-wrap: nowrap; 
+}
+
+/* Not içindeki buton/form düzeni */
+.note button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+.note > form:first-child {
+    flex-shrink: 0; 
+    margin-right: 5px;
+}
+.note > form:last-child {
+    flex-shrink: 0;
+}
+
+
+.note-status-btn {
+    font-size: 1.2em;
+    margin-right: 5px;
+}
+
+.edit-form-inline {
+    display: flex;
+    flex-grow: 1;
+    align-items: flex-start;
+    margin: 0;
+    min-width: 0;
+    gap: 5px;
+    padding-right: 5px;
+}
+
+.edit-form-inline textarea {
+    margin: 0;
+    width: 80%;
+    resize: none;
+    flex-grow: 1;
+    min-width: 50px;
+    padding: 3px;
+    height: 30px; 
+}
+
+.week-manager {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+    border: 1px solid #ccc;
+    padding: 15px;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+.week-manager > * {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.week-select-dropdown {
+    padding: 8px; 
+    border: 1px solid #ccc; 
+    border-radius: 5px;
+    min-width: 150px;
+}
+
+/* Başarı kutusu */
+.success-box {
+    border: 2px solid #007bff; 
+    padding: 15px; 
+    border-radius: 8px; 
+    background-color: #e6f7ff; 
+    margin-bottom: 20px;
+}
+.success-rate-display {
+    font-size: 2.5em; 
+    font-weight: bold; 
+    color: #28a745; 
+    text-align: center;
+}
+.success-info {
+    text-align: center; 
+    margin-top: 10px; 
+    font-size: 0.9em;
+}
+
+
+/* === 3.php (Yönetim) STİLLERİ === */
+.management-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.management-table th {
+    background-color: #343a40;
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+.management-table td {
+    padding: 10px 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+.management-table tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+.management-edit-form {
+    display: flex;
+    flex-grow: 1;
+    align-items: center;
+    margin: 0;
+    gap: 10px;
+}
+
+.management-edit-form textarea {
+    margin: 0;
+    width: 80%;
+    resize: none;
+    font-size: 0.9em;
+    flex-grow: 1;
+}
+
+
+/* === 4.php (Alışkanlık) STİLLERİ === */
+.add-habit-form {
+    display: flex; 
+    gap: 10px; 
+    margin-bottom: 30px;
+}
+.add-habit-form input[type="text"] {
+    flex-grow: 1; 
+    padding: 10px;
+}
+
+.habit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.habit-box {
+    border: 2px solid #007bff;
+    padding: 15px;
+    border-radius: 8px;
+    background-color: #e9f5ff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    min-height: 180px;
+}
+
+.habit-box h3 {
+    margin-top: 0;
+    color: #007bff;
+    font-size: 1.4em;
+    padding-right: 25px;
+}
+
+.counter-display {
+    font-size: 3em;
+    font-weight: bold;
+    color: #28a745;
+    text-align: center;
+    margin: 10px 0;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.actions button {
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    border: none;
+    font-weight: bold;
+}
+
+.btn-delete {
+    background: none;
+    border: none;
+    color: #dc3545;
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    font-size: 1.2em;
+    cursor: pointer;
+}
+
+.chart-container-large {
+    height: 300px; 
+    width: 100%;
+}
+.nav-link-info {
+    background-color: #17a2b8; /* Mavi-yeşil renk */
+}
+.nav-link-info:hover {
+    background-color: #138496;
+}
+/* === İSTATİSTİK VE GRAFİK STİLLERİ === */
+
+.report-heading {
+    text-align: center;
+    margin-top: 40px;
+    color: #333;
+    border-bottom: 2px solid #007bff;
+    display: inline-block;
+    width: 100%;
+    padding-bottom: 10px;
+}
+
+.chart-description {
+    text-align: center;
+    color: #666;
+    font-size: 0.9em;
+    margin-bottom: 20px;
+}
+
+/* Grafiklerin kutu içerisindeki duruşu */
+.chart-container-large {
+    position: relative;
+    margin: 20px auto;
+    height: 400px; /* Sabit yükseklik grafiklerin taşmasını engeller */
+    width: 100%;
+    max-width: 900px; /* Çok geniş ekranlarda grafiğin yayılmasını engeller */
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.monthly-margin {
+    margin-top: 60px;
+}
+
+/* Mobilde grafik boyutlarını ayarla */
+@media (max-width: 768px) {
+    .chart-container-large {
+        height: 300px;
+        padding: 5px;
+    }
+}
